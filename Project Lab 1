@@ -1,0 +1,26 @@
+Objective
+
+Simulate a corporate identity environment to demonstrate how Role-Based Access Control (RBAC), Multi-Factor Authentication (MFA), and authentication telemetry protect internal portals and limit privilege escalation—key workflows for IT Support and Junior IAM roles.
+
+Architecture & Implementation
+
+• Identity Provider (IdP): Auth0 Cloud Tenant (Corporate-Employee-Portal)
+• User Directory: Provisioned departmental personas (Alice HR, Bob Finance, and Charlie Support) using strong password entropy rules.
+• Stacked RBAC (Least Privilege):
+	• Employee-Standard: Base access assigned to all staff.
+	• Finance-Sensitive: Restricted payroll/financial access layered onto Bob only.
+	• Helpdesk-Support: Tier 1 support permissions layered onto Charlie without granting global admin rights.
+• MFA Enforcement: Enabled Time-Based One-Time Password (TOTP) policies requiring second-factor verification on login.
+• Telemetry & Log Verification: Validated successful authentication events, MFA enrollment records, and JSON context logs via Auth0 Monitoring.
+
+Evidence & Screenshots
+
+1. User Provisioning
+2. Stacked RBAC Assignments
+3. MFA Policy Enforcement
+4. Authentication JSON Logs
+
+Troubleshooting & Lessons Learned
+
+• Password Entropy Enforcement: Initial test passwords were rejected by Auth0's default dictionary/strength policy, reinforcing how modern IdPs block predictable patterns and common words at creation.
+• TOTP Enrollment & Time-Sync Troubleshooting: Encountered verification failures during initial MFA setup due to secret-key/TOTP timing constraints. Resolved by verifying TOTP secret key enrollment and confirming successful token generation in the live authentication logs.
