@@ -19,6 +19,8 @@ Evidence & Screenshots
 2. Stacked RBAC Assignments
 3. MFA Policy Enforcement
 4. Authentication JSON Logs
+**5. End-to-End Login & MFA Verification**
+![Login Success](05-sso-login-success.png)
 
 Troubleshooting & Lessons Learned
 
